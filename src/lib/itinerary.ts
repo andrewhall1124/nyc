@@ -71,7 +71,13 @@ export const days: Day[] = [
 			},
 			{ text: 'Rockefeller Center', kind: 'sight', mapQuery: 'Rockefeller Center, New York, NY' },
 			{ text: 'Times Square', kind: 'sight', mapQuery: 'Times Square, New York, NY' },
-			{ text: 'Dinner', kind: 'food' },
+			{
+				time: '7pm',
+				start: '19:00',
+				text: 'Dinner at Forgione in Tribeca',
+				kind: 'food',
+				mapQuery: 'Forgione, 30 Hudson St, New York, NY'
+			},
 			{ text: 'Christmas Vacation movie night', kind: 'show' }
 		]
 	},
@@ -114,12 +120,7 @@ export const days: Day[] = [
 				kind: 'sight',
 				mapQuery: 'Chelsea Market, 75 9th Ave, New York, NY'
 			},
-			{
-				time: 'Dinner',
-				text: 'Forgione in Tribeca',
-				kind: 'food',
-				mapQuery: 'Forgione, 30 Hudson St, New York, NY'
-			}
+			{ text: 'Dinner', kind: 'food' }
 		],
 		optional: [
 			{
