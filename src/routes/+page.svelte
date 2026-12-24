@@ -107,7 +107,7 @@
 				<h2>Next up {formatCountdown(nextEvents[0].start, now)}</h2>
 				<span>{nextEvents[0].day.weekday}, {nextEvents[0].day.label}</span>
 			</div>
-			<div>
+			<div class="next-body">
 				<div class="next-time">{formatStart(nextEvents[0].start)}</div>
 				{#each nextEvents as { item } (item)}
 					<div class="next-event">
@@ -287,6 +287,10 @@
 		justify-content: space-between;
 		gap: 0 12px;
 		font-weight: 600;
+	}
+
+	.next-body {
+		container-type: inline-size;
 	}
 
 	.next-time {
@@ -473,7 +477,8 @@
 		}
 
 		.next-time {
-			font-size: 76px;
+			/* Shrink so "Midnight" fits when the card is narrow. */
+			font-size: min(76px, 21cqi);
 		}
 
 		.next-event {
