@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { createClock } from '$lib/clock.svelte';
 	import EventCard from '$lib/EventCard.svelte';
 	import { days, type Item, type Kind } from '$lib/itinerary';
 	import MapLink from '$lib/MapLink.svelte';
@@ -33,11 +33,13 @@
 	];
 	const tickets = events.filter((event) => event.item.ticket);
 
-	let clientNow = $state<number>();
-	let pickedDate = $state<string>();
+	const clock = createClock(() => data.now);
+
+	// Links from the opening page can ask for a day.
+	let pickedDate = $derived(data.day);
 	let pickedKind = $state<Kind>();
 
-	let now = $derived(clientNow ?? data.now);
+	let now = $derived(clock.now);
 	let today = $derived(getNewYorkDate(now));
 	let nextEvents = $derived(findNextEvents(now));
 	let currentEvents = $derived(findCurrentEvents(now));
@@ -62,18 +64,6 @@
 			optional: filterItems(day.optional)
 		}))
 	);
-
-	onMount(() => {
-		const updateNow = () => (clientNow = Date.now());
-		updateNow();
-		const timer = setInterval(updateNow, 10_000);
-		// Phones pause timers in the background, so catch up when the page is shown again.
-		document.addEventListener('visibilitychange', updateNow);
-		return () => {
-			clearInterval(timer);
-			document.removeEventListener('visibilitychange', updateNow);
-		};
-	});
 </script>
 
 <div class="widgets">
