@@ -54,11 +54,12 @@ export const days: Day[] = [
 		date: '2026-12-26',
 		weekday: 'Saturday',
 		label: 'Dec 26',
-		title: 'SoHo + West Village + Dune 3',
+		title: 'West Side Highway + Chelsea Market',
 		items: [
-			{ time: '10–11am', text: 'Shopping (go early to avoid the crowds)' },
-			{ text: 'Lunch: This Bowl' },
-			{ time: '6pm', text: 'Dune at Lincoln Center' }
+			{ text: 'Optional: walk/ride the West Side Highway to Hudson Yards' },
+			{ text: 'Lunch: Los Tacos No. 1' },
+			{ text: 'Walk the High Line' },
+			{ text: 'Chelsea Market' }
 		]
 	},
 	{
@@ -76,12 +77,11 @@ export const days: Day[] = [
 		date: '2026-12-28',
 		weekday: 'Monday',
 		label: 'Dec 28',
-		title: 'West Side Highway + Chelsea Market',
+		title: 'SoHo + West Village + Dune 3',
 		items: [
-			{ text: 'Optional: walk/ride the West Side Highway to Hudson Yards' },
-			{ text: 'Lunch: Los Tacos No. 1' },
-			{ text: 'Walk the High Line' },
-			{ text: 'Chelsea Market' }
+			{ time: '10–11am', text: 'Shopping (go early to avoid the crowds)' },
+			{ text: 'Lunch: This Bowl' },
+			{ time: '6pm', text: 'Dune at Lincoln Center' }
 		]
 	},
 	{
