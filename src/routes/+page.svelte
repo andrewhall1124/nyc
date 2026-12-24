@@ -11,14 +11,7 @@
 </script>
 
 <div class="page">
-	<div class="title">NYC Trip</div>
-	<div>December 23–29, 2026</div>
-
-	<div class="mt-2 flex flex-wrap gap-x-4">
-		{#each days as day (day.date)}
-			<a href="#{day.date}">{day.label}</a>
-		{/each}
-	</div>
+	<div class="title">Hall Family NYC 2026!</div>
 
 	{#each days as day (day.date)}
 		<div id={day.date} class="section">
