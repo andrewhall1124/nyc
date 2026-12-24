@@ -146,6 +146,9 @@
 <AlertsCard />
 
 <div class="filters" role="group" aria-label="Show only">
+	<button class="all" aria-pressed={!pickedKind} onclick={() => (pickedKind = undefined)}
+		>All</button
+	>
 	{#each kinds as { kind, name } (kind)}
 		<button
 			class={kind}
@@ -365,6 +368,11 @@
 		color: #fff;
 	}
 
+	.all {
+		--soft: #f4f3f7;
+		--strong: var(--ink);
+	}
+
 	.food {
 		--soft: var(--food-soft);
 		--strong: var(--food);
@@ -436,6 +444,14 @@
 
 	.empty {
 		color: var(--muted);
+	}
+
+	/* Keep all five on one row. */
+	@media (max-width: 480px) {
+		.filters button {
+			flex: 1 1 auto;
+			padding: 0 4px;
+		}
 	}
 
 	/* Phones read the month, the next event and the day's plan before the tickets. */

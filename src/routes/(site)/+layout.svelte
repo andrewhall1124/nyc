@@ -1,25 +1,20 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
+	import { phoneAlerts } from '$lib/phone-alerts.svelte';
 
 	let { children } = $props();
-
-	const pages = [
-		{ name: 'Schedule', ref: resolve('/') },
-		{ name: 'Food', ref: resolve('/food') }
-	];
 </script>
 
 <div class="shell">
 	<header>
 		<h1><a href={resolve('/welcome')}>Hall Family NYC 2026!</a></h1>
-		<nav>
-			{#each pages as link (link.ref)}
-				<a href={link.ref} aria-current={page.url.pathname === link.ref ? 'page' : undefined}
-					>{link.name}</a
-				>
-			{/each}
-		</nav>
+		{#if phoneAlerts.status === 'on'}
+			<button aria-label="Alerts are on" onclick={() => (phoneAlerts.isSheetOpen = true)}>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M6 16V10.5a6 6 0 0 1 12 0V16l1.5 2h-15zM10 21h4M12 4.5V3" />
+				</svg>
+			</button>
+		{/if}
 	</header>
 	<main>
 		{@render children()}
@@ -35,15 +30,15 @@
 
 	header {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
 		gap: 8px;
 		margin-bottom: 14px;
 	}
 
 	h1 {
-		font-size: 27px;
+		flex: 1;
+		/* Leaves room for the bell on the narrowest phones. */
+		font-size: min(27px, 7.2vw);
 		line-height: 1.1;
 		letter-spacing: -0.02em;
 	}
@@ -52,24 +47,25 @@
 		text-decoration: none;
 	}
 
-	nav {
-		display: flex;
-		gap: 4px;
+	button {
+		display: grid;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--red-soft);
+		color: var(--red-dark);
 	}
 
-	nav a {
-		display: flex;
-		align-items: center;
-		min-height: 44px;
-		padding: 0 18px;
-		border-radius: 22px;
-		font-weight: 600;
-		text-decoration: none;
-	}
-
-	nav a[aria-current] {
-		background: var(--red);
-		color: #fff;
+	svg {
+		width: 24px;
+		height: 24px;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 2;
 	}
 
 	@media (min-width: 1000px) {

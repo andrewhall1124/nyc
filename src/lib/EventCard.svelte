@@ -11,6 +11,7 @@
 			<div class="time">{item.time}{isCurrent ? ' (now)' : ''}</div>
 		{/if}
 		<div class="text">{item.text}</div>
+		{#if item.address}<div class="address">{item.address}</div>{/if}
 	</div>
 	{#if item.mapQuery}
 		<MapLink query={item.mapQuery} name={item.text} />
@@ -52,7 +53,8 @@
 		box-shadow: inset 0 0 0 2px currentColor;
 	}
 
-	.time {
+	.time,
+	.address {
 		font-size: 14px;
 	}
 
@@ -73,7 +75,8 @@
 			min-height: 28px;
 		}
 
-		.time {
+		.time,
+		.address {
 			font-size: 13px;
 		}
 

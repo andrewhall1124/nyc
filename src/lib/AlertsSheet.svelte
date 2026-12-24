@@ -4,6 +4,7 @@
 		checkAlerts,
 		isHomeScreenApp,
 		phoneAlerts,
+		turnOffAlerts,
 		turnOnAlerts
 	} from '$lib/phone-alerts.svelte';
 
@@ -32,6 +33,11 @@
 		} catch {
 			// Then they're asked again next time.
 		}
+	}
+
+	async function handleTurnOff() {
+		await turnOffAlerts();
+		if (!phoneAlerts.hasFailed) dialog.close();
 	}
 
 	$effect(() => {
@@ -108,6 +114,9 @@
 				<button class="main" onclick={() => dialog.close()}
 					>{status === 'on' ? 'Done' : 'Got it'}</button
 				>
+				{#if status === 'on'}
+					<button class="quiet" onclick={handleTurnOff}>Turn off</button>
+				{/if}
 			{/if}
 		</div>
 	</div>

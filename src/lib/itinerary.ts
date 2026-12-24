@@ -8,6 +8,8 @@ export type Item = {
 	end?: string;
 	text: string;
 	kind: Kind;
+	/** Street address, when it's worth showing under the text. */
+	address?: string;
 	/** What to search for in Apple Maps. */
 	mapQuery?: string;
 	/** Short name; set on ticketed events to list them under Big tickets. */
@@ -140,8 +142,9 @@ export const days: Day[] = [
 				end: '17:30',
 				kind: 'show',
 				ticket: 'Circle Line cruise',
-				text: 'Circle Line sunset cruise from Pier 16 at the Seaport (90 minutes)',
-				mapQuery: 'Circle Line Downtown, Pier 16, South Street Seaport, New York, NY'
+				text: 'Circle Line sunset cruise (90 minutes)',
+				address: 'Pier 16, 89 South St',
+				mapQuery: 'Circle Line Downtown, Pier 16, 89 South St, New York, NY'
 			}
 		],
 		optional: [{ time: '8pm', start: '20:00', kind: 'family', text: 'Andrew and Mom night hike' }]

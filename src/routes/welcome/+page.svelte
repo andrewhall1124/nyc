@@ -45,7 +45,6 @@
 
 		<div class="links">
 			<a class="schedule" href={resolve('/')}>See the schedule</a>
-			<a class="food" href={resolve('/food')}>Food</a>
 		</div>
 	</div>
 
@@ -157,19 +156,6 @@
 	.links .schedule {
 		background: var(--red);
 		color: #fff;
-	}
-
-	.links .food {
-		padding: 0 20px;
-		background: var(--food-soft);
-		color: var(--food);
-	}
-
-	@media (max-width: 359px) {
-		.links .schedule,
-		.links .food {
-			padding: 0 16px;
-		}
 	}
 
 	/* The artwork is wider than any phone, so it scales to the space left and crops at the sides. */

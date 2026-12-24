@@ -1,13 +1,14 @@
 <script lang="ts">
-	import { phoneAlerts, turnOffAlerts, turnOnAlerts } from '$lib/phone-alerts.svelte';
+	import { phoneAlerts, turnOnAlerts } from '$lib/phone-alerts.svelte';
 
 	let status = $derived(phoneAlerts.status);
 </script>
 
-{#if status !== 'checking' && status !== 'unsupported' && status !== 'outdated'}
+<!-- Once alerts are on, the bell in the header takes over. -->
+{#if ['install', 'off', 'working', 'blocked'].includes(status)}
 	<section aria-live="polite">
 		<div>
-			<h2>{status === 'on' ? 'Alerts are on' : 'Get trip alerts'}</h2>
+			<h2>Get trip alerts</h2>
 			<p>
 				{#if status === 'blocked'}
 					Notifications are blocked for this site. Allow them in your settings, then reopen it.
@@ -19,9 +20,7 @@
 				<p class="failed">That didn't work. Check your connection and try again.</p>
 			{/if}
 		</div>
-		{#if status === 'on'}
-			<button class="quiet" onclick={turnOffAlerts}>Turn off</button>
-		{:else if status === 'install'}
+		{#if status === 'install'}
 			<button onclick={() => (phoneAlerts.isSheetOpen = true)}>Show me how</button>
 		{:else if status === 'off' || status === 'working'}
 			<button onclick={turnOnAlerts} disabled={status === 'working'}
@@ -68,12 +67,6 @@
 
 	button:disabled {
 		cursor: default;
-	}
-
-	.quiet {
-		background: #fff;
-		color: var(--ink);
-		font-weight: 600;
 	}
 
 	@media (min-width: 1000px) {
