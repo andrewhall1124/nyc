@@ -8,7 +8,7 @@ const DEFAULT_LENGTH = 30 * MINUTE;
 export type TimedEvent = { item: Item; day: Day; start: number; end: number };
 
 // The whole trip falls in Eastern Standard Time, so the offset is fixed.
-function parseTime(date: string, time: string) {
+export function parseTime(date: string, time: string) {
 	const [hours, minutes] = time.split(':').map(Number);
 	return Date.parse(`${date}T00:00:00-05:00`) + (hours * 60 + minutes) * MINUTE;
 }

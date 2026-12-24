@@ -1,4 +1,5 @@
 <script lang="ts">
+	import AlertsSheet from '$lib/AlertsSheet.svelte';
 	import '../app.css';
 
 	let { children } = $props();
@@ -9,3 +10,5 @@
 </svelte:head>
 
 {@render children()}
+
+<AlertsSheet />

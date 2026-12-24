@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { createClock } from '$lib/clock.svelte';
+	import AlertsCard from '$lib/AlertsCard.svelte';
 	import EventCard from '$lib/EventCard.svelte';
 	import { days, type Item, type Kind } from '$lib/itinerary';
 	import MapLink from '$lib/MapLink.svelte';
@@ -141,6 +142,8 @@
 		</ul>
 	</section>
 </div>
+
+<AlertsCard />
 
 <div class="filters" role="group" aria-label="Show only">
 	{#each kinds as { kind, name } (kind)}

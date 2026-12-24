@@ -24,3 +24,6 @@ vite.config.ts.timestamp-*
 
 # Extra
 .archive
+
+# Signed-up phones when running locally
+/.data
