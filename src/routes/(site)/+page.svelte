@@ -2,7 +2,7 @@
 	import { createClock } from '$lib/clock.svelte';
 	import AlertsCard from '$lib/AlertsCard.svelte';
 	import EventCard from '$lib/EventCard.svelte';
-	import { days, type Item, type Kind } from '$lib/itinerary';
+	import { days } from '$lib/itinerary';
 	import MapLink from '$lib/MapLink.svelte';
 	import {
 		describeDaysLeft,
@@ -26,19 +26,12 @@
 		...Array.from({ length: 31 }, (_, i) => `2026-12-${String(i + 1).padStart(2, '0')}`)
 	];
 	const tripDates = new Set(days.map((day) => day.date));
-	const kinds: { kind: Kind; name: string }[] = [
-		{ kind: 'food', name: 'Food' },
-		{ kind: 'sight', name: 'Sights' },
-		{ kind: 'show', name: 'Shows' },
-		{ kind: 'family', name: 'Family' }
-	];
 	const tickets = events.filter((event) => event.item.ticket);
 
 	const clock = createClock(() => data.now);
 
 	// Links from the opening page can ask for a day.
 	let pickedDate = $derived(data.day);
-	let pickedKind = $state<Kind>();
 
 	let now = $derived(clock.now);
 	let today = $derived(getNewYorkDate(now));
@@ -52,18 +45,6 @@
 			(today < days[0].date
 				? days[0].date
 				: (days.find((d) => d.date === today) ?? days.at(-1)!).date)
-	);
-
-	function filterItems(items: Item[] = []) {
-		return items.filter((item) => !pickedKind || item.kind === pickedKind);
-	}
-
-	let filteredDays = $derived(
-		days.map((day) => ({
-			day,
-			items: filterItems(day.items),
-			optional: filterItems(day.optional)
-		}))
 	);
 </script>
 
@@ -145,21 +126,8 @@
 
 <AlertsCard />
 
-<div class="filters" role="group" aria-label="Show only">
-	<button class="all" aria-pressed={!pickedKind} onclick={() => (pickedKind = undefined)}
-		>All</button
-	>
-	{#each kinds as { kind, name } (kind)}
-		<button
-			class={kind}
-			aria-pressed={pickedKind === kind}
-			onclick={() => (pickedKind = pickedKind === kind ? undefined : kind)}>{name}</button
-		>
-	{/each}
-</div>
-
 <div class="week">
-	{#each filteredDays as { day, items, optional } (day.date)}
+	{#each days as day (day.date)}
 		<section class={['day', { today: day.date === today, selected: day.date === selectedDate }]}>
 			<div class="day-title">
 				<div class="number">{Number(day.date.slice(8))}</div>
@@ -172,20 +140,17 @@
 				</div>
 			</div>
 			<ul>
-				{#each items as item (item)}
+				{#each day.items as item (item)}
 					<EventCard {item} isCurrent={currentItems.has(item)} />
 				{/each}
 			</ul>
-			{#if optional.length}
+			{#if day.optional}
 				<h3>Optional</h3>
 				<ul>
-					{#each optional as item (item)}
+					{#each day.optional as item (item)}
 						<EventCard {item} isCurrent={currentItems.has(item)} />
 					{/each}
 				</ul>
-			{/if}
-			{#if !items.length && !optional.length}
-				<p class="empty">None this day</p>
 			{/if}
 		</section>
 	{/each}
@@ -347,52 +312,6 @@
 		font-size: 14px;
 	}
 
-	.filters {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px;
-		margin: 14px 0;
-	}
-
-	.filters button {
-		min-height: 44px;
-		padding: 0 14px;
-		border-radius: 10px;
-		background: var(--soft);
-		color: var(--strong);
-		font-weight: 600;
-	}
-
-	.filters button[aria-pressed='true'] {
-		background: var(--strong);
-		color: #fff;
-	}
-
-	.all {
-		--soft: #f4f3f7;
-		--strong: var(--ink);
-	}
-
-	.food {
-		--soft: var(--food-soft);
-		--strong: var(--food);
-	}
-
-	.sight {
-		--soft: var(--sight-soft);
-		--strong: var(--sight);
-	}
-
-	.show {
-		--soft: var(--show-soft);
-		--strong: var(--show);
-	}
-
-	.family {
-		--soft: var(--family-soft);
-		--strong: var(--family);
-	}
-
 	.day {
 		display: none;
 		padding-top: 16px;
@@ -442,18 +361,6 @@
 		font-size: 16px;
 	}
 
-	.empty {
-		color: var(--muted);
-	}
-
-	/* Keep all five on one row. */
-	@media (max-width: 480px) {
-		.filters button {
-			flex: 1 1 auto;
-			padding: 0 4px;
-		}
-	}
-
 	/* Phones read the month, the next event and the day's plan before the tickets. */
 	@media (max-width: 999px) {
 		.widgets {
@@ -464,10 +371,6 @@
 			display: flex;
 			flex-direction: column;
 			gap: 14px;
-		}
-
-		.filters {
-			margin: 0;
 		}
 
 		.tickets {
@@ -498,12 +401,9 @@
 			padding: 24px;
 		}
 
-		.filters {
-			margin: 22px 0;
-		}
-
 		.week {
 			display: grid;
+			margin-top: 22px;
 			grid-template-columns: repeat(7, minmax(0, 1fr));
 			border-top: 1px solid var(--line);
 		}
@@ -551,11 +451,6 @@
 		.day h3 {
 			font-size: 14px;
 			line-height: 1.3;
-		}
-
-		.empty {
-			padding: 0 4px;
-			font-size: 14px;
 		}
 	}
 </style>
