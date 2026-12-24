@@ -2,3 +2,7 @@
 @import 'tailwindcss/theme.css' layer(theme);
 /* @import "tailwindcss/preflight.css" layer(base); */
 @import 'tailwindcss/utilities.css' layer(utilities);
+
+ul {
+	margin-block: 0.25rem;
+}

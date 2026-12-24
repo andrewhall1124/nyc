@@ -16,8 +16,12 @@ export type Day = {
 	optional?: Item[];
 };
 
-const kossars = { label: "Kossar's Bagels", query: "Kossar's Bagels, 367 Grand St, New York, NY" };
-const simo = { label: 'Simo Pizza', query: 'Simò Pizza, New York, NY' };
+const kossars = {
+	label: "Kossar's Bagels",
+	query: "Kossar's Bagels & Bialys, 270 W 72nd St, New York, NY"
+};
+const simo = { label: 'Simo Pizza', query: 'Simò Pizza, 1290 6th Ave, New York, NY' };
+const barclays = { label: 'Barclays', query: 'Barclays, 745 7th Ave, New York, NY' };
 const rockefeller = { label: 'Rockefeller Center', query: 'Rockefeller Center, New York, NY' };
 const timesSquare = { label: 'Times Square', query: 'Times Square, New York, NY' };
 const centralPark = { label: 'Central Park', query: 'Central Park, New York, NY' };
@@ -25,7 +29,8 @@ const rockettes = {
 	label: 'Rockettes',
 	query: 'Radio City Music Hall, 1260 6th Ave, New York, NY'
 };
-const thisBowl = { label: 'This Bowl', query: 'Thisbowl, New York, NY' };
+const thisBowl = { label: 'This Bowl', query: 'Thisbowl, 182 Spring St, New York, NY' };
+const forgione = { label: 'Forgione', query: 'Forgione, 30 Hudson St, New York, NY' };
 const lincolnCenter = {
 	label: 'Lincoln Center',
 	query: 'AMC Lincoln Square 13, 1998 Broadway, New York, NY'
@@ -33,10 +38,6 @@ const lincolnCenter = {
 const circleLine = {
 	label: 'Circle Line sunset cruise',
 	query: 'Circle Line Downtown, Pier 16, South Street Seaport, New York, NY'
-};
-const westSideHighway = {
-	label: 'West Side Highway',
-	query: 'Hudson River Greenway, New York, NY'
 };
 const hudsonYards = { label: 'Hudson Yards', query: 'Hudson Yards, New York, NY' };
 const losTacos = {
@@ -73,11 +74,12 @@ export const days: Day[] = [
 		title: 'Midtown + The Hunts',
 		items: [
 			{ text: "Breakfast: Kossar's Bagels", places: [kossars] },
-			{ time: '10am–12pm', text: 'Steven shadows Andrew' },
+			{ time: '10am–12pm', text: 'Steven shadows Andrew at Barclays', places: [barclays] },
 			{ time: '12pm–6pm', text: 'Visit with the Hunts' },
 			{ time: '12pm', text: 'Lunch at Simo Pizza with the Hunts', places: [simo] },
-			{ text: 'Rockefeller Center and Times Square', places: [rockefeller, timesSquare] },
-			{ text: 'Dinner for 7' },
+			{ text: 'Rockefeller Center', places: [rockefeller] },
+			{ text: 'Times Square', places: [timesSquare] },
+			{ text: 'Dinner' },
 			{ text: 'Christmas Vacation movie night' }
 		]
 	},
@@ -91,7 +93,7 @@ export const days: Day[] = [
 			{ time: '8am', text: 'Presents' },
 			{ text: 'Breakfast at home' },
 			{ text: 'Walk/run in Central Park', places: [centralPark] },
-			{ text: 'Dinner for 7' },
+			{ text: 'Dinner' },
 			{ time: '10pm', text: 'Rockettes', places: [rockettes] }
 		]
 	},
@@ -103,12 +105,13 @@ export const days: Day[] = [
 		items: [
 			{ text: 'Lunch: Los Tacos No. 1', places: [losTacos] },
 			{ text: 'Walk the High Line', places: [highLine] },
-			{ text: 'Chelsea Market', places: [chelseaMarket] }
+			{ text: 'Chelsea Market', places: [chelseaMarket] },
+			{ text: 'Dinner at Forgione in Tribeca', places: [forgione] }
 		],
 		optional: [
 			{
 				text: 'Walk/ride the West Side Highway to Hudson Yards',
-				places: [westSideHighway, hudsonYards]
+				places: [hudsonYards]
 			}
 		]
 	},
@@ -144,7 +147,8 @@ export const days: Day[] = [
 		label: 'Dec 29',
 		title: 'FiDi + Brooklyn + Broadway',
 		items: [
-			{ text: 'Wall Street and the 9/11 Memorial', places: [wallStreet, memorial] },
+			{ text: 'Wall Street', places: [wallStreet] },
+			{ text: '9/11 Memorial', places: [memorial] },
 			{ text: 'Walk the Brooklyn Bridge', places: [brooklynBridge] },
 			{ text: 'See DUMBO', places: [dumbo] },
 			{ time: '7pm', text: 'Broadway show: Schmigadoon!', places: [schmigadoon] }
