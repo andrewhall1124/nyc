@@ -3,6 +3,66 @@
 /* @import "tailwindcss/preflight.css" layer(base); */
 @import 'tailwindcss/utilities.css' layer(utilities);
 
+:root {
+	color-scheme: light;
+	--ink: #17171c;
+	--muted: #5c5c66;
+	--line: #dcdce2;
+	--red: #c9182e;
+	--red-dark: #8a1022;
+	--red-soft: #ffe0e4;
+	--food: #7a2e00;
+	--food-soft: #ffe3cf;
+	--sight: #0b3f86;
+	--sight-soft: #d6e8ff;
+	--show: #55208f;
+	--show-soft: #ecdcff;
+	--family: #8a1238;
+	--family-soft: #ffd9e2;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: #fff;
+	color: var(--ink);
+	font:
+		16px/1.4 'Instrument Sans',
+		system-ui,
+		sans-serif;
+	-webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
 ul {
-	margin-block: 0.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+a {
+	color: inherit;
+}
+
+button {
+	border: 0;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+:is(a, button):focus-visible {
+	outline: 3px solid #1257d6;
+	outline-offset: 2px;
 }
