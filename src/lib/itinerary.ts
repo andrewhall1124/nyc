@@ -106,27 +106,28 @@ export const days: Day[] = [
 		date: '2026-12-26',
 		weekday: 'Saturday',
 		label: 'Dec 26',
-		title: 'West Side Highway + Chelsea Market',
+		title: 'SoHo + West Village + Dune 3',
 		items: [
 			{
+				time: '10–11am',
+				start: '10:00',
+				end: '11:00',
+				kind: 'sight',
+				text: 'Shopping (go early to avoid the crowds)'
+			},
+			{
 				time: 'Lunch',
-				text: 'Los Tacos No. 1',
+				text: 'This Bowl',
 				kind: 'food',
-				mapQuery: 'Los Tacos No. 1, 75 9th Ave, New York, NY'
+				mapQuery: 'Thisbowl, 182 Spring St, New York, NY'
 			},
-			{ text: 'Walk the High Line', kind: 'sight', mapQuery: 'The High Line, New York, NY' },
 			{
-				text: 'Chelsea Market',
-				kind: 'sight',
-				mapQuery: 'Chelsea Market, 75 9th Ave, New York, NY'
-			},
-			{ text: 'Dinner', kind: 'food' }
-		],
-		optional: [
-			{
-				text: 'Walk/ride the West Side Highway to Hudson Yards',
-				kind: 'sight',
-				mapQuery: 'Hudson Yards, New York, NY'
+				time: '6pm',
+				start: '18:00',
+				kind: 'show',
+				ticket: 'Dune',
+				text: 'Dune at Lincoln Center',
+				mapQuery: 'AMC Lincoln Square 13, 1998 Broadway, New York, NY'
 			}
 		]
 	},
@@ -154,28 +155,27 @@ export const days: Day[] = [
 		date: '2026-12-28',
 		weekday: 'Monday',
 		label: 'Dec 28',
-		title: 'SoHo + West Village + Dune 3',
+		title: 'West Side Highway + Chelsea Market',
 		items: [
 			{
-				time: '10–11am',
-				start: '10:00',
-				end: '11:00',
-				kind: 'sight',
-				text: 'Shopping (go early to avoid the crowds)'
-			},
-			{
 				time: 'Lunch',
-				text: 'This Bowl',
+				text: 'Los Tacos No. 1',
 				kind: 'food',
-				mapQuery: 'Thisbowl, 182 Spring St, New York, NY'
+				mapQuery: 'Los Tacos No. 1, 75 9th Ave, New York, NY'
 			},
+			{ text: 'Walk the High Line', kind: 'sight', mapQuery: 'The High Line, New York, NY' },
 			{
-				time: '6pm',
-				start: '18:00',
-				kind: 'show',
-				ticket: 'Dune',
-				text: 'Dune at Lincoln Center',
-				mapQuery: 'AMC Lincoln Square 13, 1998 Broadway, New York, NY'
+				text: 'Chelsea Market',
+				kind: 'sight',
+				mapQuery: 'Chelsea Market, 75 9th Ave, New York, NY'
+			},
+			{ text: 'Dinner', kind: 'food' }
+		],
+		optional: [
+			{
+				text: 'Walk/ride the West Side Highway to Hudson Yards',
+				kind: 'sight',
+				mapQuery: 'Hudson Yards, New York, NY'
 			}
 		]
 	},
