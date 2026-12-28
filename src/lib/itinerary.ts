@@ -155,7 +155,7 @@ export const days: Day[] = [
 		date: '2026-12-28',
 		weekday: 'Monday',
 		label: 'Dec 28',
-		title: 'Brookfield Place + 9/11 Museum',
+		title: 'Brookfield Place + 9/11 Museum + Mr. Irrelevant',
 		items: [
 			{
 				text: 'Lunch and shopping at Brookfield Place',
@@ -168,6 +168,14 @@ export const days: Day[] = [
 				text: '9/11 Museum',
 				kind: 'sight',
 				mapQuery: '9/11 Memorial & Museum, New York, NY'
+			},
+			{
+				time: '7:45pm',
+				start: '19:45',
+				kind: 'show',
+				ticket: 'Mr. Irrelevant',
+				text: 'Mr. Irrelevant at Lincoln Center',
+				mapQuery: 'AMC Lincoln Square 13, 1998 Broadway, New York, NY'
 			}
 		]
 	},
