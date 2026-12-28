@@ -183,16 +183,8 @@ export const days: Day[] = [
 		date: '2026-12-29',
 		weekday: 'Tuesday',
 		label: 'Dec 29',
-		title: 'FiDi + Brooklyn + Broadway',
+		title: 'Broadway',
 		items: [
-			{ text: 'Wall Street', kind: 'sight', mapQuery: 'Wall Street, New York, NY' },
-			{ text: '9/11 Memorial', kind: 'sight', mapQuery: '9/11 Memorial & Museum, New York, NY' },
-			{
-				text: 'Walk the Brooklyn Bridge',
-				kind: 'sight',
-				mapQuery: 'Brooklyn Bridge, New York, NY'
-			},
-			{ text: 'See DUMBO', kind: 'sight', mapQuery: 'DUMBO, Brooklyn, NY' },
 			{
 				time: '7pm',
 				start: '19:00',
@@ -201,7 +193,6 @@ export const days: Day[] = [
 				text: 'Broadway show: Schmigadoon!',
 				mapQuery: 'Nederlander Theatre, 208 W 41st St, New York, NY'
 			}
-		],
-		optional: [{ text: 'Brooklyn pizza', kind: 'food' }]
+		]
 	}
 ];
