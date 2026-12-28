@@ -155,27 +155,19 @@ export const days: Day[] = [
 		date: '2026-12-28',
 		weekday: 'Monday',
 		label: 'Dec 28',
-		title: 'West Side Highway + Chelsea Market',
+		title: 'Brookfield Place + 9/11 Museum',
 		items: [
 			{
-				time: 'Lunch',
-				text: 'Los Tacos No. 1',
+				text: 'Lunch and shopping at Brookfield Place',
 				kind: 'food',
-				mapQuery: 'Los Tacos No. 1, 75 9th Ave, New York, NY'
+				mapQuery: 'Brookfield Place, 230 Vesey St, New York, NY'
 			},
-			{ text: 'Walk the High Line', kind: 'sight', mapQuery: 'The High Line, New York, NY' },
 			{
-				text: 'Chelsea Market',
+				time: '2pm',
+				start: '14:00',
+				text: '9/11 Museum',
 				kind: 'sight',
-				mapQuery: 'Chelsea Market, 75 9th Ave, New York, NY'
-			},
-			{ text: 'Dinner', kind: 'food' }
-		],
-		optional: [
-			{
-				text: 'Walk/ride the West Side Highway to Hudson Yards',
-				kind: 'sight',
-				mapQuery: 'Hudson Yards, New York, NY'
+				mapQuery: '9/11 Memorial & Museum, New York, NY'
 			}
 		]
 	},
